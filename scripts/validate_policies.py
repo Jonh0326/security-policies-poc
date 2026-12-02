@@ -4,8 +4,31 @@ import re
 import sys
 import yaml
 
+class StrictSafeLoader(yaml.SafeLoader):
+    """Reject repeated mapping keys, including nested keys."""
+
+    def construct_mapping(self, node, deep=False):
+        seen = set()
+        for key_node, _ in node.value:
+            if key_node.tag == 'tag:yaml.org,2002:merge':
+                raise yaml.constructor.ConstructorError(
+                    'while constructing a mapping', node.start_mark,
+                    'YAML merge keys are not permitted in this lab', key_node.start_mark)
+            key = self.construct_object(key_node, deep=False)
+            if not isinstance(key, str):
+                raise yaml.constructor.ConstructorError(
+                    'while constructing a mapping', node.start_mark,
+                    'mapping keys must be strings', key_node.start_mark)
+            if key in seen:
+                raise yaml.constructor.ConstructorError(
+                    'while constructing a mapping', node.start_mark,
+                    f'duplicate YAML key: {key}', key_node.start_mark)
+            seen.add(key)
+        return super().construct_mapping(node, deep=deep)
+
+
 def validate(path):
-    data = yaml.safe_load(path.read_text())
+    data = yaml.load(path.read_text(), Loader=StrictSafeLoader)
     if not isinstance(data, dict) or not isinstance(data.get('version'), str) or not re.fullmatch(r'v\d+\.\d+\.\d+',data['version']):
         raise ValueError('invalid version')
     if set(data) - {'version','ignore','patch'} or data.get('patch',{}) != {}:
