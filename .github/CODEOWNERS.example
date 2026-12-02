@@ -1,0 +1,4 @@
+# Rename to CODEOWNERS and replace ORG/team with a team that has write access.
+/policies/ @ORG/security-team
+/.github/ @ORG/security-team
+/scripts/ @ORG/security-team
