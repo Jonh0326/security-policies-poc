@@ -1,4 +1,11 @@
-# Rename to CODEOWNERS and replace ORG/team with a team that has write access.
-/policies/ @ORG/security-team
-/.github/ @ORG/security-team
-/scripts/ @ORG/security-team
+# Responsable de las politicas de seguridad
+/policies/ @Jonh0326
+
+# Proteccion del validador
+/scripts/ @Jonh0326
+
+# Proteccion de los workflows
+/.github/workflows/ @Jonh0326
+
+# Proteccion del propio CODEOWNERS
+/.github/CODEOWNERS @Jonh0326
