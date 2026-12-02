@@ -1,3 +1,24 @@
 version: v1.25.0
-ignore: {}
+
+ignore:
+  'SNYK-UBUNTU2604-CYRUSSASL2-20692213':
+    - '*':
+        reason: 'LAB-CEN-002 | Excepcion centralizada cyrus-sasl2'
+        expires: '2026-12-30T00:00:00.000Z'
+
+  'SNYK-UBUNTU2604-DASH-20338770':
+    - '*':
+        reason: 'LAB-CEN-003 | Excepcion centralizada dash'
+        expires: '2026-12-30T00:00:00.000Z'
+
+  'SNYK-UBUNTU2604-DASH-20339982':
+    - '*':
+        reason: 'LAB-CEN-004 | Excepcion centralizada dash'
+        expires: '2026-12-30T00:00:00.000Z'
+
+  'SNYK-UBUNTU2604-EXPAT-16231174':
+    - '*':
+        reason: 'LAB-CEN-005 | Excepcion centralizada expat'
+        expires: '2026-12-30T00:00:00.000Z'
+
 patch: {}
