@@ -7,3 +7,5 @@ ignore:
         expires: '2026-12-30T00:00:00.000Z'
 
 patch: {}
+
+version: v1.25.0
