@@ -4,5 +4,6 @@ ignore:
   'SNYK-JAVA-ORGAPACHELOGGINGLOG4J-2314720':
     - '*':
         reason: 'LAB-CEN-001 | Excepcion centralizada SCA'
+        expires: '30/12/2026'
 
 patch: {}
