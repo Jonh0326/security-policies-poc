@@ -1,3 +1,9 @@
 version: v1.25.0
-ignore: {}
+
+ignore:
+  'SNYK-JAVA-ORGAPACHELOGGINGLOG4J-2314720':
+    - '*':
+        reason: 'LAB-CEN-001 | Excepcion centralizada SCA'
+        expires: '2026-12-30T00:00:00.000Z'
+
 patch: {}
